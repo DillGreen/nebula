@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-prices="data/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebula GPU market</title>
+<meta name="description" content="The best GPU rental deal right now, how every GPU compares with its usual price, and whether to rent or buy. Updated from live Vast.ai offers.">
+<meta name="theme-color" content="#0F1719">
+<link rel="preload" href="fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/nebula.css?v=8bb4ba5d">
+</head>
+<body>
+<div class="scene-box" aria-hidden="true"><canvas class="scene soft" id="sA1"></canvas><canvas class="scene sharp" id="sA2"></canvas></div>
+<div class="wrap">
+  <header class="top">
+    <a href="./" aria-label="Nebula GPU market home">
+      <svg class="logo" viewBox="0 0 156 64" role="img" aria-label="nebula"><defs><filter id="lb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g fill="none" stroke="#FF6FAE" stroke-linecap="round"><path d="M49.2 17.5A22.5 22.5 0 1 0 49.2 46.5" stroke-width="5" opacity=".55" filter="url(#lb)"/><path d="M49.2 17.5A22.5 22.5 0 1 0 49.2 46.5" stroke-width="1.5"/></g><circle cx="49.2" cy="17.5" r="2" fill="#fff"/><circle cx="49.2" cy="17.5" r="5" fill="#FF6FAE" opacity=".35" filter="url(#lb)"/><text x="30" y="40.5" font-family="Schibsted Grotesk,Segoe UI,sans-serif" font-weight="600" font-size="23" letter-spacing=".4" fill="#FF6FAE">nebula</text></svg>
+    </a>
+    <div class="top-meta" id="top-meta">GPU market</div>
+  </header>
+
+  <main id="app">
+    <section class="hero" id="price" aria-labelledby="panel-gpu">
+      <div class="hero-main">
+        <div class="h-top">
+          <div class="h-title">
+            <h1><span class="name-line"><span id="panel-gpu">Loading prices…</span> <span class="vendor" id="panel-vendor"></span></span><button type="button" class="change gpu-open" aria-haspopup="listbox" aria-expanded="false" aria-controls="gpu-menu">Change GPU</button></h1>
+            <p class="h-kicker" id="panel-kicker">GPU rental market</p>
+            <p class="h-lede">Live prices, history, and the best rental deal right now.</p>
+          </div>
+          <dl class="stats" id="stats">
+            <div class="stat"><dt>Best offer</dt><dd class="big" id="st-price">–</dd><dd class="prov" id="st-prov"></dd></div>
+            <div class="stat"><dt>Avg. reliability</dt><dd class="mid" id="st-rel">–</dd></div>
+            <div class="stat"><dt>vs usual</dt><dd class="mid" id="st-vs">–</dd></div>
+          </dl>
+        </div>
+        <p class="rent-cta" id="rent-cta" hidden><a class="rent-btn" id="rent-btn" target="_blank" rel="sponsored noopener"></a></p>
+
+        <nav class="pills" aria-label="Sections"><a class="pill on" href="#price" aria-current="true">Price history</a><a class="pill" href="#rob" id="pill-rob">Rent vs buy</a></nav>
+
+        <h2 class="sr-only" id="price-title">Cheapest price per GPU-hour, day by day</h2>
+        <div class="chart" id="price-box">
+          <div class="plot-bg" id="plot-bg" aria-hidden="true"><canvas class="aur soft" id="cA1"></canvas><canvas class="aur sharp" id="cA2"></canvas></div>
+          <svg id="price-svg" role="img" aria-labelledby="price-title price-desc"><desc id="price-desc"></desc></svg>
+          <svg class="now-layer" id="now-layer" aria-hidden="true"></svg>
+          <div class="ptip" id="price-tip" aria-hidden="true"></div>
+        </div>
+        <div class="legend-row" aria-hidden="true">
+          <span><i class="sw"></i>Cheapest price, one median per day</span>
+          <span><i class="sw d"></i>Usual price (median of the cheapest, last 7 days)</span>
+          <span><i class="now-key"></i>Now</span>
+        </div>
+        <p class="h-cap" id="price-sub"></p>
+      </div>
+
+      <aside class="win" aria-labelledby="dw-title">
+        <div class="bar"><b id="dw-title">Deal watch</b><span class="live">Vast.ai · every few hours</span></div>
+        <div class="glowhead">
+          <canvas class="aur soft" id="hA1" aria-hidden="true"></canvas><canvas class="aur sharp" id="hA2" aria-hidden="true"></canvas>
+          <p class="status" id="dw-status" aria-live="polite">–</p>
+          <p class="dw-why" id="dw-why"></p>
+          <button type="button" class="sel gpu-open" id="dw-sel" aria-haspopup="listbox" aria-expanded="false" aria-controls="gpu-menu"><span id="dw-gpu">–</span> · <span class="sel-change">change</span></button>
+        </div>
+        <dl class="grid4">
+          <div><dt class="k">Now</dt><dd class="v" id="dw-now">–</dd></div>
+          <div><dt class="k">Usual</dt><dd class="v" id="dw-usual">–</dd></div>
+          <div><dt class="k">Offers</dt><dd class="v" id="dw-offers">–</dd></div>
+          <div><dt class="k">Avg. reliability</dt><dd class="v" id="dw-rel">–</dd></div>
+        </dl>
+        <dl class="grid3">
+          <div><dt class="k">Week low</dt><dd class="v" id="dw-low">–</dd></div>
+          <div><dt class="k">Week high</dt><dd class="v" id="dw-high">–</dd></div>
+          <div><dt class="k">Data so far</dt><dd class="v" id="dw-days">–</dd></div>
+        </dl>
+        <div class="tl">
+          <div class="h"><span class="tl-t">Cheapest price by hour</span><span>last 3 days</span></div>
+          <div class="tlbars" id="dw-bars" role="img" aria-label="Cheapest price by hour, last 3 days"></div>
+          <div class="tlx" id="dw-bars-x" aria-hidden="true"></div>
+          <p class="tl-note" id="dw-bars-note"></p>
+        </div>
+        <dl class="two">
+          <div><dt class="k" id="dw-save-k">Save vs usual</dt><dd class="v" id="dw-save">–</dd><dd class="k">per 100 GPU-hours</dd></div>
+          <div><dt class="k" id="dw-since-k">Cheapest since</dt><dd class="v" id="dw-since">–</dd><dd class="k" id="dw-since-sub"></dd></div>
+        </dl>
+        <div class="foot"><span>Public prices only</span><a href="#how" class="info">How it works</a></div>
+      </aside>
+    </section>
+
+    <section class="block" aria-labelledby="dev-title">
+      <div class="block-head">
+        <div>
+          <h2 id="dev-title">Against their usual price</h2>
+          <p id="dev-sub">Each GPU's cheapest offer right now against its own usual price. Pink is cheaper than usual, blue is pricier, and gray with no bar is at its usual price. The best deal gets the badge. Click a row to chart that GPU.</p>
+        </div>
+      </div>
+      <ol class="dev-list" id="dev-list"></ol>
+    </section>
+
+    <section class="block" id="rob" aria-labelledby="rob-title">
+      <div class="block-head">
+        <div>
+          <h2 id="rob-title">Rent or buy?</h2>
+        </div>
+        <span class="side" id="rob-side"></span>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <div class="chart-box rob-box" id="rob-box">
+        <div class="rob-panel lg" id="rob-panel">
+          <div class="field">
+            <div class="val-line"><label for="hours">Hours of use per week</label><b id="hours-out">20 h</b></div>
+            <input type="range" id="hours" min="1" max="168" step="1" value="20">
+          </div>
+          <div class="field" id="buy-field">
+            <label for="buy-price">Buy price</label>
+            <div class="money-input"><span aria-hidden="true">$</span><input id="buy-price" type="number" min="1" step="10" inputmode="numeric"></div>
+            <div class="note" id="buy-note"></div>
+          </div>
+        </div>
+        <svg id="rob-svg" role="img" aria-labelledby="rob-title verdict"></svg>
+      </div>
+      <div class="legend-row" id="rob-legend" aria-hidden="true"></div>
+
+      <details class="table-view" id="table-view">
+        <summary>View as table</summary>
+        <div class="table-scroll" id="tables"></div>
+      </details>
+    </section>
+
+    <a class="obs lg" href="#" aria-disabled="true" id="obs">
+      <div>
+        <h2>See what your own GPU costs you</h2>
+        <p>Observatory tracks your GPU's use, idle time and unexpected activity.</p>
+      </div>
+      <span class="cta">Observatory, coming soon</span>
+    </a>
+  </main>
+
+  <footer id="how">
+    <div>
+      <p><b>How the numbers work.</b> Prices are live on-demand offers from verified, rentable hosts on Vast.ai, collected every few hours. Each price is for one GPU for one hour.</p>
+      <p>A GPU's <b>usual price</b> is the median of its own cheapest price over the last 7 days. Until a GPU has a full week of data, the page uses the days it has and says so. The <b>best deal</b> is the GPU whose cheapest offer is furthest under its usual price. A difference that rounds to 0.0% counts as <b>at usual</b>.</p>
+      <p><b>Price chart.</b> Each point is one day: the median of that day's cheapest prices, with the last point at the price now. The dashed line is the usual price, smoothed the same way. Days follow your time zone. Every price collected in the last 7 days is in "View as table".</p>
+      <p><b>Reliability</b> is the average host reliability score Vast.ai reports for a GPU's offers, not a promise about any one machine.</p>
+      <p><b>Deal watch.</b> "Good time to rent" means the cheapest offer is 5% or more under its usual price, "Pricier than usual" 5% or more over, and "Normal prices" anything in between. Colours: pink is cheaper than usual, blue is pricier, gray is at its usual price. Hourly bars are pink at 2% or more under today's usual price and blue at 2% or more over; the current hour is outlined. "Save vs usual" is (usual − now) × 100 for 100 GPU-hours. When it's a good time to rent, "Cheapest since" is the earliest date from which today's price is the lowest seen; otherwise that box shows the week low and its date. Reliability bars: 99%+ five, 97.5%+ four, 95%+ three, 90%+ two, below that one.</p>
+      <p><b>Buy prices are rough estimates</b> kept in data/buy_prices.json. The buy line ignores power, other hardware and resale value. Data-center GPUs are shown as rent only.</p>
+    </div>
+    <div>
+      <p id="foot-data"></p>
+      <p id="foot-referral" hidden>Some links may earn us a commission.</p>
+      <p>Times are in your local time zone. Type: Schibsted Grotesk and Newsreader, both SIL Open Font License.</p>
+    </div>
+  </footer>
+</div>
+<div class="gpu-menu" id="gpu-menu" role="listbox" aria-label="Choose a GPU" tabindex="-1" hidden></div>
+<script type="module" src="js/app.js?v=8bb4ba5d"></script>
+</body>
+</html>

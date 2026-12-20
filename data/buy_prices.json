@@ -1,0 +1,11 @@
+{
+  "_readme": "Buy prices for the 'Rent or buy?' chart on docs/index.html. Edit the numbers any time. Names must match gpu_name in data/summary.csv exactly. GPUs listed under rent_only show 'Rent only' instead of a buy line.",
+  "currency": "USD",
+  "gpus": {
+    "RTX 4090": { "price": 1800, "kind": "estimate", "as_of": "2026-12-16", "note": "Rough street price for one card" },
+    "RTX 4080": { "price": 1000, "kind": "estimate", "as_of": "2026-12-16", "note": "Rough street price for one card" },
+    "RTX 3090": { "price": 800, "kind": "estimate", "as_of": "2026-12-16", "note": "Rough used-market price for one card" },
+    "RX 7900 XTX": { "price": 850, "kind": "estimate", "as_of": "2026-12-16", "note": "Rough street price for one card. Not on Vast.ai yet, so it has no rental data." }
+  },
+  "rent_only": ["A100", "H100", "H200", "L40S", "L40", "B200", "GH200"]
+}
