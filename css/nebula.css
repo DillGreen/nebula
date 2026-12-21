@@ -266,7 +266,9 @@ dl, dd { margin: 0; }
 .best-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); vertical-align: 2px; margin-left: 4px; }
 
 /* Referral button: only shown when data/referrals.json has a link. */
-.rent-cta { margin: 18px 0 0; }
+.rent-cta { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.rent-cta[hidden] { display: none; }
+.rent-note { max-width: 34ch; color: var(--ink-3); font-size: 12.5px; line-height: 1.4; }
 .rent-btn { display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; background: var(--pink); color: #000; font-size: 15px; font-weight: 600; text-decoration: none; }
 .rent-btn:hover { background: #f7a9c4; }
 .rent-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }

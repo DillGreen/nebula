@@ -5,8 +5,8 @@ import {
   againstUsual, bestDeal, buyOption, rentCost, rentOrBuy, rentHorizon, rentYMax, easeOut, niceTicks, formatDuration,
   durationTicks, monotonePath, referralLinks, tickDecimals, vsUsual, dealColor, dealStatus, hourBarClass, hourlySlots,
   saveVsUsual, cheapestSince, relBarCount, weekLow, curveAt, indexAtX, dailyChart, barListText, vendorOf
-} from "./market-math.js?v=8bb4ba5d";
-import { startScene, startPanelAuroras } from "./aurora.js?v=8bb4ba5d";
+} from "./market-math.js?v=a223f13f";
+import { startScene, startPanelAuroras } from "./aurora.js?v=a223f13f";
 
 // Where the data files are, from <html data-prices>: ../data/ when the project folder is
 // served on a laptop, data/ on the public site (build_site.py changes it).
